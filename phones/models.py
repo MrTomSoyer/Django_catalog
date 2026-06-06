@@ -1,4 +1,5 @@
 from django.db import models
+from django.utils.text import slugify
 
 
 class Phone(models.Model):
@@ -7,7 +8,7 @@ class Phone(models.Model):
     image = models.ImageField(upload_to='phones')
     release_date = models.DateField()
     lte_exists = models.BooleanField(default=False)
-    slug = models.SlugField()
+    slug = slugify(str(name))
 
     def __str__(self):
         return self.name
