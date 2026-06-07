@@ -8,7 +8,12 @@ class Phone(models.Model):
     image = models.ImageField(upload_to='phones')
     release_date = models.DateField()
     lte_exists = models.BooleanField(default=False)
-    slug = slugify(str(name))
+    slug = models.SlugField(unique=True, blank=True)
+
+    def save(self, *args, **kwargs):
+        if not self.slug:
+            self.slug = slugify(self.name)
+        super().save(*args, **kwargs)
 
     def __str__(self):
         return self.name
