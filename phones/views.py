@@ -8,7 +8,6 @@ def index(request):
 
 def show_catalog(request):
     sort_method = request.GET.get('sort', 'name')
-    print(sort_method)
     phones = Phone.objects.all()
     if sort_method == 'name':
         phones = sorted(Phone.objects.all(), key=lambda phone: phone.name)
