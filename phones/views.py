@@ -1,4 +1,4 @@
-from django.shortcuts import render, redirect
+from django.shortcuts import render, redirect, get_object_or_404
 from .models import Phone
 
 
@@ -16,5 +16,7 @@ def show_catalog(request):
 
 def show_product(request, slug):
     template = 'product.html'
-    context = {}
+    context = {
+        'phone': get_object_or_404(Phone, slug=slug),
+    }
     return render(request, template, context)
